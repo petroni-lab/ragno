@@ -1,6 +1,6 @@
 # Serve the RAGNO network browser at https://petronilab.org/ragno/.
 #
-# The site is built elsewhere (export_static.py) and pushed to the gh-pages branch of
+# The site is built elsewhere (export_static.py) and pushed to the site branch of
 # the private repo petroni-lab/ragno-web. This workflow copies that branch into the
 # Pages site of this repository, so the code repository never holds the network data.
 # It runs every hour and deploys only when ragno-web has a new export; run it by hand
@@ -38,9 +38,9 @@ jobs:
           install -m 600 /dev/null "$key"
           printf '%s\n' "$DEPLOY_KEY" > "$key"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          sha="$(git ls-remote git@github.com:petroni-lab/ragno-web.git refs/heads/gh-pages | cut -f1)"
+          sha="$(git ls-remote git@github.com:petroni-lab/ragno-web.git refs/heads/site | cut -f1)"
           rm -f "$key"
-          if [ -z "$sha" ]; then echo "ragno-web has no gh-pages branch" >&2; exit 1; fi
+          if [ -z "$sha" ]; then echo "ragno-web has no site branch" >&2; exit 1; fi
           live="$(curl -fsS https://petronilab.org/ragno/source-sha.txt || true)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           if [ "$EVENT" = schedule ] && [ "$sha" = "$live" ]; then
