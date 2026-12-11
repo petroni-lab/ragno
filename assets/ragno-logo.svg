@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="RAGNO logo">
+  <circle cx="100" cy="100" r="100" fill="#1b1b8f"/>
+  <g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M90 84 74 62M112 84 133 60M84 100H62M116 112 140 132M88 116 74 136"/>
+    <circle cx="66" cy="50" r="17"/>
+    <circle cx="140" cy="52" r="9"/>
+    <circle cx="53" cy="100" r="8"/>
+    <circle cx="148" cy="140" r="9"/>
+    <circle cx="66" cy="150" r="18"/>
+  </g>
+  <ellipse cx="101" cy="100" rx="15.5" ry="21" fill="none" stroke="#fff" stroke-width="11"/>
+</svg>
