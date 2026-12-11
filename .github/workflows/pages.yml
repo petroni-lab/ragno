@@ -22,11 +22,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # No environment here: a job attached to github-pages records a deployment even when
+  # its steps are skipped, so the hourly check would list one every hour.
+  check:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+      sha: ${{ steps.check.outputs.sha }}
     steps:
       - name: Compare the latest export with the live site
         id: check
@@ -50,31 +52,34 @@ jobs:
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
+  deploy:
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Fetch the export
-        if: steps.check.outputs.deploy == 'true'
         uses: actions/checkout@v7
         with:
           repository: petroni-lab/ragno-web
-          ref: ${{ steps.check.outputs.sha }}
+          ref: ${{ needs.check.outputs.sha }}
           ssh-key: ${{ secrets.RAGNO_WEB_DEPLOY_KEY }}
           persist-credentials: false
           path: site
 
       - name: Record the deployed export
-        if: steps.check.outputs.deploy == 'true'
         run: |
           rm -rf site/.git
-          printf '%s\n' "${{ steps.check.outputs.sha }}" > site/source-sha.txt
+          printf '%s\n' "${{ needs.check.outputs.sha }}" > site/source-sha.txt
 
-      - if: steps.check.outputs.deploy == 'true'
-        uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v6
 
-      - if: steps.check.outputs.deploy == 'true'
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       - name: Deploy
         id: deployment
-        if: steps.check.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
