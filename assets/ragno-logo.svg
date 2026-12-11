@@ -1,12 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="RAGNO logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="RAGNO">
+  <!-- RAGNO mark: a white spider with green spots hanging on a green thread, on the Petroni Group blue disc. -->
+  <clipPath id="disc"><circle cx="100" cy="100" r="100"/></clipPath>
   <circle cx="100" cy="100" r="100" fill="#1b1b8f"/>
-  <g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
-    <path d="M90 84 74 62M112 84 133 60M84 100H62M116 112 140 132M88 116 74 136"/>
-    <circle cx="66" cy="50" r="17"/>
-    <circle cx="140" cy="52" r="9"/>
-    <circle cx="53" cy="100" r="8"/>
-    <circle cx="148" cy="140" r="9"/>
-    <circle cx="66" cy="150" r="18"/>
+  <path d="M100 0V200" stroke="#6cc24a" stroke-width="9" clip-path="url(#disc)"/>
+  <!-- Drawn on a 724-unit canvas centred on the body at (379, 370), scaled into the disc. -->
+  <g transform="translate(100 100) scale(0.26) translate(-379 -370)">
+    <g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M352 330 280 255 225 160 188 93M405 330 478 255 540 150 570 93"/>
+      <path d="M350 345 260 312 188 346 125 318M408 345 497 312 570 346 633 318"/>
+      <path d="M352 370 258 390 190 486 155 562M405 370 502 390 568 486 603 562"/>
+      <path d="M365 385 298 435 270 540 253 648M392 385 462 435 490 540 507 648"/>
+      <path d="M362 395 358 423M396 395 400 423"/>
+    </g>
+    <ellipse cx="380" cy="222" rx="77" ry="93" fill="#fff"/>
+    <circle cx="378" cy="355" r="36" fill="#fff"/>
+    <g fill="#18974c">
+      <circle cx="380" cy="146" r="9"/>
+      <circle cx="403" cy="190" r="17"/>
+      <circle cx="440" cy="207" r="9"/>
+      <circle cx="326" cy="211" r="10"/>
+      <circle cx="371" cy="235" r="13"/>
+      <circle cx="420" cy="251" r="13"/>
+      <circle cx="334" cy="268" r="15"/>
+      <circle cx="387" cy="288" r="11"/>
+      <circle cx="369" cy="386" r="5"/>
+      <circle cx="389" cy="386" r="5"/>
+    </g>
+    <g fill="#6cc24a">
+      <circle cx="396" cy="223" r="7"/>
+      <circle cx="354" cy="292" r="7"/>
+      <circle cx="428" cy="288" r="7"/>
+    </g>
   </g>
-  <ellipse cx="101" cy="100" rx="15.5" ry="21" fill="none" stroke="#fff" stroke-width="11"/>
 </svg>
